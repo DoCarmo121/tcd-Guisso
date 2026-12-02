@@ -1,22 +1,57 @@
-// Funções de leitura da camada mock.
-// As assinaturas são idênticas às que terão quando usarem o Supabase (Capítulo 9).
-import type { Student } from "@/types/domain";
-import { MOCK_STUDENTS } from "./students";
+import { createClient } from "@/lib/supabase/server";
+import type { Student, StudentStatus } from "@/types/domain";
+import type { Database } from "@/types/database.types";
 
-// Simula um atraso de rede para exercitar estados de carregamento.
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+type StudentRow = Database["public"]["Tables"]["students"]["Row"];
+
+function isStudentStatus(status: string): status is StudentStatus {
+  return (
+    status === "active" || status === "inactive" || status === "transferred"
+  );
 }
 
-// Lista todos os estudantes. Simula latência de rede entre 500 e 1000 ms.
+function toStudent(row: StudentRow): Student {
+  if (!isStudentStatus(row.status)) {
+    throw new Error(`Status inválido retornado para o estudante ${row.id}.`);
+  }
+
+  return {
+    id: row.id,
+    classroomId: row.classroom_id,
+    name: row.name,
+    registration: row.registration,
+    status: row.status,
+    birthDate: row.birth_date,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
 export async function listStudents(): Promise<Student[]> {
-  await delay(750);
-  return MOCK_STUDENTS.map((student) => ({ ...student }));
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("students")
+    .select("*")
+    .order("name", { ascending: true });
+
+  if (error) {
+    throw error;
+  }
+
+  return data.map(toStudent);
 }
 
-// Busca um estudante por id. Retorna uma cópia ou null se não encontrado.
 export async function getStudent(id: string): Promise<Student | null> {
-  await delay(550);
-  const student = MOCK_STUDENTS.find((item) => item.id === id);
-  return student ? { ...student } : null;
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("students")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw error;
+  }
+
+  return data ? toStudent(data) : null;
 }
