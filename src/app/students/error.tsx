@@ -16,10 +16,15 @@ export default function StudentsError({
 
   return (
     <main className="px-page mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center py-16 text-center">
-      <h1 className="text-2xl font-bold">Não foi possível carregar os dados</h1>
-      <p className="text-muted mt-3 max-w-lg">
-        O serviço de estudantes está indisponível. Tente novamente em instantes.
-      </p>
+      <div role="alert">
+        <h1 className="text-2xl font-bold">
+          Não foi possível carregar os dados
+        </h1>
+        <p className="text-muted mt-3 max-w-lg">
+          O serviço de estudantes está indisponível. Tente novamente em
+          instantes.
+        </p>
+      </div>
       <Button className="mt-6" onClick={retry}>
         Tentar novamente
       </Button>

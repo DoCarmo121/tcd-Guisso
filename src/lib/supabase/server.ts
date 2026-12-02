@@ -22,10 +22,13 @@ export async function createClient() {
         return cookieStore.getAll();
       },
       setAll(cookiesToSet) {
-        if (cookiesToSet.length > 0) {
-          throw new Error(
-            "A atualização de cookies do Supabase deve ocorrer em um Server Action ou Route Handler.",
+        try {
+          cookiesToSet.forEach(({ name, value, options }) =>
+            cookieStore.set(name, value, options),
           );
+        } catch {
+          // O método setAll foi chamado a partir de um Server Component.
+          // Ignorado quando a atualização de sessão ocorre no proxy.
         }
       },
     },

@@ -11,7 +11,7 @@ export default function NotFound(): React.JSX.Element {
         O endereço não existe ou o estudante não está disponível.
       </p>
       <Link
-        className="rounded-control text-primary focus-visible:ring-primary focus-visible:ring-offset-background mt-8 font-semibold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-offset-2"
+        className="rounded-control text-primary focus-visible:ring-primary focus-visible:ring-offset-background mt-8 inline-flex min-h-10 items-center px-2 font-semibold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
         href="/students"
       >
         Voltar à lista de estudantes

@@ -4,6 +4,9 @@ import type { Database } from "@/types/database.types";
 
 type StudentRow = Database["public"]["Tables"]["students"]["Row"];
 
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function isStudentStatus(status: string): status is StudentStatus {
   return (
     status === "active" || status === "inactive" || status === "transferred"
@@ -42,6 +45,10 @@ export async function listStudents(): Promise<Student[]> {
 }
 
 export async function getStudent(id: string): Promise<Student | null> {
+  if (!UUID_REGEX.test(id)) {
+    return null;
+  }
+
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("students")
@@ -50,6 +57,9 @@ export async function getStudent(id: string): Promise<Student | null> {
     .maybeSingle();
 
   if (error) {
+    if (error.code === "22P02") {
+      return null;
+    }
     throw error;
   }
 

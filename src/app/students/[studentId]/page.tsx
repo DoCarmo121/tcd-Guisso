@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStudent } from "@/lib/data";
 import type { StudentStatus } from "@/types/domain";
@@ -58,36 +57,28 @@ export default async function StudentDetailPage({
   ];
 
   return (
-    <main className="px-page mx-auto w-full max-w-4xl flex-1 py-10">
-      <Link
-        className="rounded-control text-primary focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-10 items-center text-sm font-semibold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-        href="/students"
-      >
-        ← Voltar para estudantes
-      </Link>
-      <article className="rounded-card border-border bg-surface mt-6 border p-5 shadow-sm sm:p-8">
-        <header className="border-border border-b pb-6">
-          <p className="text-primary text-sm font-semibold tracking-wide uppercase">
-            Detalhes do estudante
-          </p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight break-words sm:text-3xl">
-            {student.name}
-          </h1>
-        </header>
-        <dl className="grid gap-x-8 md:grid-cols-2">
-          {details.map(({ label, value }) => (
-            <div
-              className="border-border border-b py-4 last:border-b-0 sm:even:border-b-0"
-              key={label}
-            >
-              <dt className="text-muted text-sm font-medium">{label}</dt>
-              <dd className="text-foreground mt-1 font-medium break-all">
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </article>
-    </main>
+    <article className="rounded-card border-border bg-surface mt-6 border p-5 shadow-sm sm:p-8">
+      <header className="border-border border-b pb-6">
+        <p className="text-primary text-sm font-semibold tracking-wide uppercase">
+          Detalhes do estudante
+        </p>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight break-words sm:text-3xl">
+          {student.name}
+        </h1>
+      </header>
+      <dl className="grid gap-x-8 md:grid-cols-2">
+        {details.map(({ label, value }) => (
+          <div
+            className="border-border border-b py-4 last:border-b-0 md:[&:nth-last-child(-n+2)]:border-b-0"
+            key={label}
+          >
+            <dt className="text-muted text-sm font-medium">{label}</dt>
+            <dd className="text-foreground mt-1 font-medium break-all">
+              {value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </article>
   );
 }
