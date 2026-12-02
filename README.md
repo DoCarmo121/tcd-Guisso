@@ -73,7 +73,7 @@ npm run build
 ```bash
 npx supabase login
 npx supabase link --project-ref <project-ref>
-npx supabase db push
+npx supabase db push --remote
 ```
 
 Como o `supabase db push` aplica apenas as migrações (e não o seed), execute o conteúdo de `supabase/seeds/seed.sql` no **SQL Editor** do painel do Supabase remoto para popular os 15 estudantes fictícios.
@@ -86,7 +86,7 @@ Como o `supabase db push` aplica apenas as migrações (e não o seed), execute 
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 3. Execute o deploy e valide a URL pública: listagem de estudantes, navegação para o detalhe, retorno para a listagem, página 404 personalizada (`/students/id-invalido` e rotas inexistentes), alternância de tema e responsividade.
 
-**URL pública da aplicação:** `<URL pública da Vercel>` _(preencher após concluir o deploy na Vercel)_
+**URL pública da aplicação:** [https://tcd-guisso.vercel.app](https://tcd-guisso.vercel.app)
 
 ## Estrutura relevante
 
@@ -172,4 +172,3 @@ supabase/
 ## Limitações conhecidas
 
 - **Dados fictícios, sem autenticação, sem RLS e operações apenas de leitura** (criação, edição, exclusão e demais entidades do UML/DER ficam para os próximos marcos).
-- A URL pública na Vercel e a vinculação/seed do projeto Supabase remoto ainda dependem da publicação nas contas externas da equipe.
