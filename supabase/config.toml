@@ -23,5 +23,5 @@ port = 54323
 [analytics]
 enabled = false
 
-[inbucket]
+[local_smtp]
 enabled = false
